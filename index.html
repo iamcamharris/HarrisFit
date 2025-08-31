@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LeanTrack</title>
+  <meta name="theme-color" content="#0F766E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LeanTrack</h1>
+    <button id="installHelpBtn" title="How to Add to Home">Install</button>
+  </header>
+
+  <section class="notice" id="installNotice" hidden>
+    <p><b>Install on iPhone:</b> Open in Safari → tap <span class="share">Share</span> → <b>Add to Home Screen</b>. Then launch from your Home Screen for a full‑screen app.</p>
+  </section>
+
+  <main>
+    <section class="card">
+      <h2>Today</h2>
+      <div class="grid">
+        <label>Date
+          <input type="date" id="date">
+        </label>
+        <label>Recovery (0–100)
+          <input type="number" id="recovery" min="0" max="100" inputmode="numeric">
+        </label>
+        <label>Water (L)
+          <input type="number" id="water" step="0.1" min="0" inputmode="decimal">
+        </label>
+      </div>
+
+      <details open>
+        <summary>Workout</summary>
+        <label>Template Day
+          <select id="templateDay"></select>
+        </label>
+        <div id="workoutList"></div>
+        <textarea id="workoutNotes" placeholder="Notes (weights used, PRs, substitutions)"></textarea>
+      </details>
+
+      <details open>
+        <summary>Nutrition</summary>
+        <div class="grid">
+          <label>Protein (g)
+            <input type="number" id="protein" min="0" inputmode="numeric">
+          </label>
+          <label>Carbs (g)
+            <input type="number" id="carbs" min="0" inputmode="numeric">
+          </label>
+          <label>Fat (g)
+            <input type="number" id="fat" min="0" inputmode="numeric">
+          </label>
+          <label>Calories
+            <input type="number" id="calories" min="0" inputmode="numeric">
+          </label>
+        </div>
+        <textarea id="meals" placeholder="Meals / groceries to remember"></textarea>
+      </details>
+
+      <div class="actions">
+        <button id="saveBtn">Save Day</button>
+        <button id="resetBtn" class="ghost">Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Weekly Summary (last 7 days)</h2>
+      <div id="weeklySummary"></div>
+    </section>
+
+    <section class="card">
+      <h2>Data</h2>
+      <div class="actions">
+        <button id="exportBtn">Export (.json)</button>
+        <label class="importLabel">
+          Import JSON
+          <input type="file" id="importFile" accept="application/json">
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>LeanTrack • Offline‑ready PWA. Your data is stored on this device.</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js');
+    }
+  </script>
+</body>
+</html>
